@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROUSLIN FOODS | Search</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>🍽 ROUSLIN FOODS</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="orders.html">Orders</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <!-- Search -->
+    <section class="search-section">
+
+        <h1>Search Your Favorite Food</h1>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search food..."
+            onkeyup="searchFood()">
+
+    </section>
+
+    <!-- Food List -->
+    <section class="food-list" id="foodList">
+
+        <div class="food-card">
+            <img src="images/south/dosa.jpg" alt="Dosa">
+            <h3>Masala Dosa</h3>
+            <p>₹90</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/south/idli.jpg" alt="Idli">
+            <h3>Idli</h3>
+            <p>₹50</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/nonveg/chicken.jpg" alt="Chicken">
+            <h3>Chicken Biryani</h3>
+            <p>₹220</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/north/paneer.jpg" alt="Paneer">
+            <h3>Paneer Butter Masala</h3>
+            <p>₹180</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/seafood/fish.jpg" alt="Fish">
+            <h3>Fish Fry</h3>
+            <p>₹200</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/veg/meals.jpg" alt="Meals">
+            <h3>Veg Meals</h3>
+            <p>₹120</p>
+            <button>Add to Cart</button>
+        </div>
+
+    </section>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        function searchFood() {
+
+            let input = document.getElementById("searchInput").value.toUpperCase();
+
+            let cards = document.getElementsByClassName("food-card");
+
+            for(let i=0;i<cards.length;i++){
+
+                let title = cards[i].getElementsByTagName("h3")[0];
+
+                if(title.innerHTML.toUpperCase().indexOf(input) > -1){
+                    cards[i].style.display = "";
+                }
+                else{
+                    cards[i].style.display = "none";
+                }
+
+            }
+
+        }
+    </script>
+
+</body>
+</html>

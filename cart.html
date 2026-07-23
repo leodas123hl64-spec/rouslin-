@@ -1,0 +1,116 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROUSLIN FOODS | Cart</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h2>🍽 ROUSLIN FOODS</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="search.html">Search</a>
+            <a href="orders.html">Orders</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+    <!-- Cart -->
+    <section class="cart">
+
+        <h1>🛒 My Cart</h1>
+
+        <table>
+
+            <tr>
+                <th>Food</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+
+            <tr>
+                <td>Chicken Biryani</td>
+                <td>₹220</td>
+                <td>
+                    <button onclick="decrease()">-</button>
+
+                    <span id="qty">1</span>
+
+                    <button onclick="increase()">+</button>
+                </td>
+                <td id="total">₹220</td>
+            </tr>
+
+            <tr>
+                <td>Masala Dosa</td>
+                <td>₹90</td>
+                <td>1</td>
+                <td>₹90</td>
+            </tr>
+
+        </table>
+
+        <div class="cart-summary">
+
+            <h2>Grand Total : ₹310</h2>
+
+            <a href="payment.html">
+                <button class="checkout-btn">
+                    Proceed to Payment
+                </button>
+            </a>
+
+        </div>
+
+    </section>
+
+<script>
+
+let qty = 1;
+let price = 220;
+
+function increase(){
+
+    qty++;
+
+    document.getElementById("qty").innerHTML = qty;
+
+    document.getElementById("total").innerHTML =
+    "₹" + (qty * price);
+
+}
+
+function decrease(){
+
+    if(qty>1){
+
+        qty--;
+
+        document.getElementById("qty").innerHTML = qty;
+
+        document.getElementById("total").innerHTML =
+        "₹" + (qty * price);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```

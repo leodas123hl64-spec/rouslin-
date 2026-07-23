@@ -1,0 +1,312 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROUSLIN FOODS - Search</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#fff,#ffe6cc);
+}
+
+/* Header */
+
+header{
+    background:#ff6600;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h2{
+    font-size:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* Search */
+
+.search-box{
+    text-align:center;
+    padding:40px;
+}
+
+.search-box input{
+    width:60%;
+    padding:15px;
+    border:2px solid orange;
+    border-radius:30px;
+    font-size:18px;
+    outline:none;
+}
+
+.search-box button{
+    padding:15px 30px;
+    background:#ff6600;
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+/* Food Cards */
+
+.food-container{
+
+    display:none;
+
+    padding:40px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.food{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+
+    transform:scale(.5);
+
+    opacity:0;
+
+    transition:.8s;
+
+}
+
+.food.show{
+
+    transform:scale(1);
+
+    opacity:1;
+
+}
+
+.food img{
+
+    width:100%;
+
+    height:200px;
+
+    object-fit:cover;
+
+}
+
+.food h3{
+
+    padding:10px;
+
+}
+
+.food p{
+
+    color:#ff6600;
+
+    padding:0 10px;
+
+    font-size:20px;
+
+}
+
+.food button{
+
+    margin:15px;
+
+    padding:10px 20px;
+
+    border:none;
+
+    background:#ff6600;
+
+    color:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+.food:hover{
+
+    transform:translateY(-10px);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>🍽 ROUSLIN FOODS</h2>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="cart.html">Cart</a>
+<a href="orders.html">Orders</a>
+
+</nav>
+
+</header>
+
+<div class="search-box">
+
+<h1>Search Your Favourite Food</h1>
+<br>
+
+<input type="text"
+id="search"
+placeholder="Search Food...">
+
+<button onclick="searchFood()">
+Search
+</button>
+
+</div>
+
+<div class="food-container" id="foods">
+
+<div class="food">
+
+<img src="images/biryani.jpg">
+
+<h3>Chicken Biryani</h3>
+
+<p>₹220</p>
+
+<button>Add to Cart</button>
+
+</div>
+
+<div class="food">
+
+<img src="images/dosa.jpg">
+
+<h3>Masala Dosa</h3>
+
+<p>₹90</p>
+
+<button>Add to Cart</button>
+
+</div>
+
+<div class="food">
+
+<img src="images/fish.jpg">
+
+<h3>Fish Fry</h3>
+
+<p>₹180</p>
+
+<button>Add to Cart</button>
+
+</div>
+
+<div class="food">
+
+<img src="images/paneer.jpg">
+
+<h3>Paneer Butter Masala</h3>
+
+<p>₹190</p>
+
+<button>Add to Cart</button>
+
+</div>
+
+<div class="food">
+
+<img src="images/chicken.jpg">
+
+<h3>Chicken 65</h3>
+
+<p>₹160</p>
+
+<button>Add to Cart</button>
+
+</div>
+
+<div class="food">
+
+<img src="images/veg.jpg">
+
+<h3>Veg Meals</h3>
+
+<p>₹140</p>
+
+<button>Add to Cart</button>
+
+</div>
+
+</div>
+
+<script>
+
+function searchFood(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let container=document.getElementById("foods");
+
+let cards=document.querySelectorAll(".food");
+
+container.style.display="grid";
+
+cards.forEach(function(card){
+
+let title=card.querySelector("h3").innerText.toLowerCase();
+
+if(title.includes(input)||input==""){
+
+card.style.display="block";
+
+setTimeout(()=>{
+card.classList.add("show");
+},200);
+
+}
+
+else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,151 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROUSLIN FOODS - Orders</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#fff7f0;
+}
+
+.container{
+    width:90%;
+    margin:40px auto;
+}
+
+.food-card{
+    width:320px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.food-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.food-card h2{
+    margin:15px 0;
+}
+
+.food-card p{
+    color:#ff6600;
+    font-size:22px;
+    font-weight:bold;
+}
+
+button{
+    margin:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:8px;
+    background:#ff6600;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff4500;
+}
+
+/* Loading */
+
+.loading{
+    display:none;
+    text-align:center;
+    margin-top:20px;
+}
+
+.loader{
+    width:55px;
+    height:55px;
+    border:6px solid #ddd;
+    border-top:6px solid #ff6600;
+    border-radius:50%;
+    margin:auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+100%{
+    transform:rotate(360deg);
+}
+
+}
+
+.loading p{
+    margin-top:15px;
+    font-size:18px;
+    color:#ff6600;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="food-card">
+
+<img src="images/biryani.jpg" alt="Chicken Biryani">
+
+<h2>Chicken Biryani</h2>
+
+<p>₹220</p>
+
+<button onclick="orderNow()">
+Order Now
+</button>
+
+</div>
+
+<div class="loading" id="loading">
+
+<div class="loader"></div>
+
+<p>Adding to Cart...</p>
+
+</div>
+
+</div>
+
+<script>
+
+function orderNow(){
+
+document.querySelector(".food-card").style.display="none";
+
+document.getElementById("loading").style.display="block";
+
+setTimeout(function(){
+
+window.location.href="cart.html";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
+```
